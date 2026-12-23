@@ -5,7 +5,7 @@ package com.flashsale.flashsale;
 public class ProductService {
 
     // ten obiekt ma za zadanie połączyć klase ProductService z Productinventory
-    private ProductInventory inventory;
+    public ProductInventory inventory;
 
 
 
