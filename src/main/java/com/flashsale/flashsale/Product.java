@@ -5,7 +5,7 @@ public class Product {
     private String category;
     private String manufacturer;
     private String model;
-    private int availability;
+    public int availability;
     private double price;
 
 

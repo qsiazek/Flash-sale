@@ -29,6 +29,12 @@ public class ProductInventory {
 
 
     }
+    Product product1 = new Product(int quantity);
+
+    public int decreaseAvalible(int avalible){
+        product1.getAvailability()= product1.getAvailability() - quantity
+        return avalible;
+    }
 
 
 

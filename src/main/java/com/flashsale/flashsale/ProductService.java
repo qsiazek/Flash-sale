@@ -9,11 +9,12 @@ public class ProductService {
 
 
 
-        private boolean reserveProduct(int id, int quantity) {
+        public boolean reserveProduct(int id, int quantity) {
 
             Product product = inventory.findProductsById(id);
 
             if (product != null) {
+
                 if (quantity > 0) {
                     if (quantity <= product.getAvailability()) {
                         product.decreaseAvailibility(quantity);
@@ -25,6 +26,7 @@ public class ProductService {
                 else{
                     return false;
                 }
+
             }
             else{
                 return false;
