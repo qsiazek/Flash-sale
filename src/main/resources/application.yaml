@@ -1,3 +1,7 @@
 spring:
   application:
     name: flash-sale
+  datasource:
+    url:  jdbc:postgresql://localhost:5432/flashsale
+    username: postgres
+    password: ${FLASHSALE_DB_PASSWORD}
