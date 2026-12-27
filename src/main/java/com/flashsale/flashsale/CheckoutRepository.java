@@ -13,8 +13,9 @@ public class CheckoutRepository {
     //tworzy pole, w którym repozytorium przechowa narzędzie do wykonywania SQL.
     private final JdbcTemplate jdbcTemplate;
 
-    //to konstruktor. Gdy Spring tworzy obiekt repozytorium, przekaże mu gotowy JdbcTemplate
+    //to konstruktor, gdy Spring tworzy obiekt repozytorium, przekaże mu gotowy JdbcTemplate
     public CheckoutRepository(JdbcTemplate jdbcTemplate) {
+
         this.jdbcTemplate = jdbcTemplate;
     }
 
@@ -41,6 +42,13 @@ public class CheckoutRepository {
 
     public void setAvailable_quantity(int available_quantity) {
         this.available_quantity = available_quantity;
+    }
+
+
+    public Integer getAvailableQuantity(String sku) {
+        //użyj obiektu jdbcTemplate i wykonaj na nim metodę queryForObject
+        return jdbcTemplate.queryForObject(
+                "SELECT available_quantity FROM stock WHERE sku = ?", Integer.class, sku);
     }
 
 
