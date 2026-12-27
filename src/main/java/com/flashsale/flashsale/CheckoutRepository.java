@@ -51,5 +51,12 @@ public class CheckoutRepository {
                 "SELECT available_quantity FROM stock WHERE sku = ?", Integer.class, sku);
     }
 
+    public Integer reserveOne(String sku){
+        return jdbcTemplate.update(
+                "UPDATE stock SET available_quantity=available_quantity -1 WHERE sku = ? AND available_quantity>0"
+                ,sku);
+
+    }
+
 
 }
