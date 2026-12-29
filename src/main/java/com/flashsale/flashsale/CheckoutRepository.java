@@ -2,6 +2,9 @@ package com.flashsale.flashsale;
 //dodajemy importy po to aby program wiedział z kąd ma pobrać odpowiednie nazwy
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
 //dodajemy repository aby Spring wiedział , że musi utworzyć obiekt tej klasy
 @Repository
 public class CheckoutRepository {
@@ -56,6 +59,17 @@ public class CheckoutRepository {
                 "UPDATE stock SET available_quantity=available_quantity -1 WHERE sku = ? AND available_quantity>0"
                 ,sku);
 
+    }
+
+    //Optional<Integer> oznacza, że może zwórcic int ale może go też nie być
+    public Optional<Integer> findOrderIdByRequestKey(String requestKey){
+
+        if(x.isEmpty()){
+            return "not found";
+        }
+        else{
+            return.x;
+        }
     }
 
 
