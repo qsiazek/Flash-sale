@@ -3,6 +3,7 @@ package com.flashsale.flashsale;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 //dodajemy repository aby Spring wiedział , że musi utworzyć obiekt tej klasy
@@ -63,13 +64,12 @@ public class CheckoutRepository {
 
     //Optional<Integer> oznacza, że może zwórcic int ale może go też nie być
     public Optional<Integer> findOrderIdByRequestKey(String requestKey){
+        List<Integer> orderId = jdbcTemplate.queryForList("SELECT id_order FROM orders WHERE request_key = ?", Integer.class, requestKey);
 
-        if(x.isEmpty()){
-            return "not found";
+        if(orderId.isEmpty()){
+            return Optional.empty();
         }
-        else{
-            return.x;
-        }
+        return Optional.of(orderId.get(0));
     }
 
 
