@@ -72,5 +72,14 @@ public class CheckoutRepository {
         return Optional.of(orderId.get(0));
     }
 
+    public Integer createOrder(int stockId, String requestKey){
+        return jdbcTemplate.queryForObject("INSERT INTO orders(stock_id,quantity, request_key) VALUES( ?, 1, ?) RETURNING id_order",
+                Integer.class, stockId, requestKey);
+    }
+
+    public Integer getStockBySku(String sku){
+        return jdbcTemplate.queryForObject("SELECT id FROM stock WHERE sku = ?", Integer.class, sku);
+    }
+
 
 }
