@@ -19,7 +19,7 @@ public class CheckoutService {
         if(orderId.isPresent()){
             return orderId.get();
         }
-        int updatedRows = repository.reserveOne();
+        int updatedRows = repository.reserveOne(sku);
         if(updatedRows==0){
             throw new IllegalStateException("Produkt niedostępny");
         }
